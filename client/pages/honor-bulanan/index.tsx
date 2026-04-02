@@ -474,6 +474,7 @@ export default function HonorBulanan() {
               no_kontrak_spk: pcl.no_kontrak_spk,
               kecamatan: pcl.kecamatan,
               tanggal: `${tglMulai} s.d ${tglSelesai}`, // Format "Start-End" agar dibaca otomatis oleh template
+              id_sobat: pcl.id_sobat,
             });
 
             // Tambahkan honor ke total keseluruhan mitra
@@ -608,6 +609,7 @@ export default function HonorBulanan() {
     <div className="space-y-4 p-4 bg-gray-50 min-h-screen">
       <div className="w-full bg-white p-4 rounded-lg border border-gray-300 shadow-sm">
         <div className="flex justify-between items-center gap-3">
+          <h1 className="text-lg font-bold text-gray-900">Tim Kegiatan</h1>
           <div className="flex flex-wrap items-center gap-3">
             <Link to="/upload-template" className="flex gap-2 bg-white">
               <Button>
@@ -631,14 +633,9 @@ export default function HonorBulanan() {
               disabled={isLoading}
               className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-50"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-              >
-                {/* ... isi path icon SVG pdf ... */}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-arrow-down" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M7.646 10.854a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 9.293V5.5a.5.5 0 0 0-1 0v3.793L6.354 8.146a.5.5 0 1 0-.708.708z" />
+                <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383m.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 10.988 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3a4.53 4.53 0 0 0-2.941 1.1z" />
               </svg>
 
               {/* 👇 UBAH BAGIAN TEKS INI 👇 */}
@@ -755,9 +752,9 @@ export default function HonorBulanan() {
                       <td className="px-3 py-2 text-xs lg:text-sm font-semibold text-gray-900 capitalize">
                         {kegiatan.tanggal_mulai
                           ? new Date(kegiatan.tanggal_mulai).toLocaleDateString(
-                              "id-ID",
-                              options,
-                            )
+                            "id-ID",
+                            options,
+                          )
                           : "-"}
                       </td>
                       <td className="px-3 py-2 text-xs lg:text-sm font-semibold text-gray-900 capitalize">
@@ -766,8 +763,8 @@ export default function HonorBulanan() {
                       <td className="px-3 py-2 text-xs lg:text-sm font-semibold text-gray-900 capitalize">
                         {kegiatan.tanggal_selesai
                           ? new Date(
-                              kegiatan.tanggal_selesai,
-                            ).toLocaleDateString("id-ID", options)
+                            kegiatan.tanggal_selesai,
+                          ).toLocaleDateString("id-ID", options)
                           : "-"}
                       </td>
                       <td className="px-3 py-2 text-xs lg:text-sm font-semibold text-gray-900 capitalize">
@@ -818,7 +815,7 @@ export default function HonorBulanan() {
                             </Alert>
                           )}
                           {Array.isArray(kegiatan.mitra) &&
-                          kegiatan.mitra?.length > 0 ? (
+                            kegiatan.mitra?.length > 0 ? (
                             <div
                               ref={dataMitraRef}
                               className="overflow-x-auto rounded-lg border border-gray-300 shadow-sm"
@@ -885,8 +882,8 @@ export default function HonorBulanan() {
                                       <td className="px-4 py-2 text-xs lg:text-sm font-semibold text-gray-900">
                                         {pcl.mitra.jenisKelamin
                                           ? convertGender(
-                                              pcl.mitra.jenisKelamin,
-                                            )
+                                            pcl.mitra.jenisKelamin,
+                                          )
                                           : "-"}
                                       </td>
                                       <td className="px-4 py-2 text-xs lg:text-sm font-semibold text-gray-900">
@@ -1317,11 +1314,10 @@ export default function HonorBulanan() {
                     )}
                     <button
                       onClick={() => goToPage(page)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                        currentPage === page
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${currentPage === page
                           ? "bg-blue-600 text-white"
                           : "border border-gray-300 text-gray-700 hover:bg-gray-50"
-                      }`}
+                        }`}
                     >
                       {page}
                     </button>
@@ -1385,8 +1381,16 @@ export default function HonorBulanan() {
 
             const jenisKegiatan =
               convertTypeKegiatan(kPertama?.kegiatan) || "Pendataan Lapangan";
-            const noKontrakSPK =
-              kPertama?.no_kontrak_spk || "...................";
+
+            // Ambil id_sobat dari data pertama
+            const idSobat = kPertama?.id_sobat || ".......";
+
+            // Hapus 4 digit pertama
+            const idSobatTanpaAwal =
+              idSobat.length >= 4 ? idSobat.slice(4) : idSobat;
+
+            // Format nomor SPK otomatis: IDSOBAT_TANPA_AWAL/3522/SPK/BULAN/TAHUN
+            const noKontrakSPK = `${idSobatTanpaAwal}/3522/SPK/${selectedMonth.toUpperCase()}/${selectedYear}`;
             const kecamatanMitra = kPertama?.kecamatan || "...................";
 
             // Hitung Tanggal
@@ -1567,15 +1571,15 @@ export default function HonorBulanan() {
                 <div style={{ pageBreakInside: "avoid" }}>
                   <div className="text-center text-black-500 mt-6 mb-2">2</div>
                   <div className="text-center font-bold mt-2 mb-2">Pasal 4</div>
-                  <ol className="text-justify mb-4 list-decimal pl-5">
-                    <li className="pl-1 mb-1">
-                      <strong>PIHAK KEDUA</strong> berkewajiban menyelesaikan
-                      pekerjaan yang diberikan oleh{" "}
+                  <ol className="text-justify mb-4 list-none">
+                    <li className="mb-1">
+                      (1) <strong>PIHAK KEDUA</strong> berkewajiban
+                      menyelesaikan pekerjaan yang diberikan oleh{" "}
                       <strong>PIHAK PERTAMA</strong> sesuai ruang lingkup
                       pekerjaan sebagaimana dimaksud dalam Pasal 2.
                     </li>
-                    <li className="pl-1">
-                      <strong>PIHAK KEDUA</strong> untuk waktu yang tidak
+                    <li className="mb-1">
+                      (2) <strong>PIHAK KEDUA</strong> untuk waktu yang tidak
                       terbatas dan/atau tidak terikat kepada masa berlakunya
                       Perjanjian ini, menjamin untuk memberlakukan sebagai
                       rahasia setiap data/informasi yang diterima atau
@@ -1663,16 +1667,16 @@ export default function HonorBulanan() {
                 <div style={{ pageBreakInside: "avoid" }}>
                   <div className="text-center text-black-500 mt-6 mb-2">3</div>
                   <div className="text-center font-bold mt-2 mb-2">Pasal 8</div>
-                  <ol className="text-justify mb-4 list-[lower-alpha] pl-5">
-                    <li className="pl-1 mb-1">
-                      <strong>PIHAK PERTAMA</strong> secara berjenjang melakukan
-                      pemeriksaan dan evaluasi atas target penyelesaian dan
-                      kualitas hasil pekerjaan yang dilaksanakan oleh{" "}
-                      <strong>PIHAK KEDUA</strong>.
+                  <ol className="text-justify mb-4 list-none">
+                    <li className="mb-1">
+                      (1) <strong>PIHAK PERTAMA</strong> secara berjenjang
+                      melakukan pemeriksaan dan evaluasi atas target
+                      penyelesaian dan kualitas hasil pekerjaan yang
+                      dilaksanakan oleh <strong>PIHAK KEDUA</strong>.
                     </li>
-                    <li className="pl-1">
-                      Hasil pemeriksaan dan evaluasi sebagaimana dimaksud pada
-                      ayat (1) menjadi dasar pembayaran honorarium{" "}
+                    <li className="mb-1">
+                      (2) Hasil pemeriksaan dan evaluasi sebagaimana dimaksud
+                      pada ayat (1) menjadi dasar pembayaran honorarium{" "}
                       <strong>PIHAK KEDUA</strong> oleh{" "}
                       <strong>PIHAK PERTAMA</strong> sebagaimana dimaksud dalam
                       Pasal 6 ayat (2), yang dituangkan dalam Berita Acara Serah

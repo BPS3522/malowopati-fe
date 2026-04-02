@@ -500,10 +500,19 @@ export default function RekapHonor() {
   // 2. Persiapan Data Dinamis untuk SPK
   const kegiatanPertama =
     rincianTable && rincianTable.length > 0 ? rincianTable[0] : null;
-  const noKontrakSPK = kegiatanPertama?.no_kontrak_spk || "...................";
+
+  // Ambil ID sobat dari dataMitra (baris yang diklik) atau dari rincian kegiatan
+  const idSobat =
+    dataMitra?.sobatId ||
+    dataMitra?.id_sobat ||
+    kegiatanPertama?.id_sobat ||
+    ".......";
+
+  // Format Nomor SPK otomatis: IDSOBAT (tanpa 4 digit pertama)/3522/SPK/BULAN/TAHUN
+  const noKontrakSPK = `${idSobat.slice(4)}/3522/SPK/${month.toUpperCase()}/${selectedYear}`;
+
   const jenisKegiatan = kegiatanPertama?.kegiatan || "Pendataan Lapangan";
   const kecamatanMitra = kegiatanPertama?.kecamatan || "...................";
-
   // 3. Olah Tanggal & Hari
   const startDateObj = kegiatanPertama?.tanggal_mulai
     ? new Date(kegiatanPertama.tanggal_mulai)
@@ -1057,15 +1066,15 @@ export default function RekapHonor() {
           <div style={{ pageBreakInside: "avoid" }}>
             <div className="text-center text-black-500 mt-6 mb-2">2</div>
             <div className="text-center font-bold mt-6 mb-2">Pasal 4</div>
-            <ol className="text-justify mb-4 list-decimal pl-5">
-              <li className="pl-1 mb-1">
-                <strong>PIHAK KEDUA</strong> berkewajiban menyelesaikan
+            <ol className="text-justify mb-4 list-none">
+              <li className="mb-1">
+                (1) <strong>PIHAK KEDUA</strong> berkewajiban menyelesaikan
                 pekerjaan yang diberikan oleh <strong>PIHAK PERTAMA</strong>{" "}
                 sesuai ruang lingkup pekerjaan sebagaimana dimaksud dalam Pasal
                 2.
               </li>
-              <li className="pl-1">
-                <strong>PIHAK KEDUA</strong> untuk waktu yang tidak terbatas
+              <li className="mb-1">
+                (2) <strong>PIHAK KEDUA</strong> untuk waktu yang tidak terbatas
                 dan/atau tidak terikat kepada masa berlakunya Perjanjian ini,
                 menjamin untuk memberlakukan sebagai rahasia setiap
                 data/informasi yang diterima atau diperolehnya dari{" "}
@@ -1149,16 +1158,16 @@ export default function RekapHonor() {
           <div style={{ pageBreakInside: "avoid" }}>
             <div className="text-center text-black-500 mt-6 mb-2">3</div>
             <div className="text-center font-bold mt-6 mb-2">Pasal 8</div>
-            <ol className="text-justify mb-4 list-[lower-alpha] pl-5">
-              <li className="pl-1 mb-1">
-                <strong>PIHAK PERTAMA</strong> secara berjenjang melakukan
+            <ol className="text-justify mb-4 list-none">
+              <li className="mb-1">
+                (1)<strong>PIHAK PERTAMA</strong> secara berjenjang melakukan
                 pemeriksaan dan evaluasi atas target penyelesaian dan kualitas
                 hasil pekerjaan yang dilaksanakan oleh{" "}
                 <strong>PIHAK KEDUA</strong>.
               </li>
-              <li className="pl-1">
-                Hasil pemeriksaan dan evaluasi sebagaimana dimaksud pada ayat
-                (1) menjadi dasar pembayaran honorarium{" "}
+              <li className="mb-1">
+                (2) Hasil pemeriksaan dan evaluasi sebagaimana dimaksud pada
+                ayat (1) menjadi dasar pembayaran honorarium{" "}
                 <strong>PIHAK KEDUA</strong> oleh <strong>PIHAK PERTAMA</strong>{" "}
                 sebagaimana dimaksud dalam Pasal 6 ayat (2), yang dituangkan
                 dalam Berita Acara Serah Terima Hasil Pekerjaan yang
@@ -1376,11 +1385,12 @@ export default function RekapHonor() {
                   </th>
                 </tr>
                 <tr className="bg-gray-50 italic text-[10pt]">
-                  <th className="border border-black p-1">(1)</th>
-                  <th className="border border-black p-1">(2)</th>
-                  <th className="border border-black p-1">(3)</th>
-                  <th className="border border-black p-1">(4)</th>
-                  <th className="border border-black p-1">(5)</th>
+                  {/* Ubah p-1 menjadi px-1 pt-0 pb-2 agar angka terdorong ke atas */}
+                  <th className="border border-black px-1 pt-0 pb-2">(1)</th>
+                  <th className="border border-black px-1 pt-0 pb-2">(2)</th>
+                  <th className="border border-black px-1 pt-0 pb-2">(3)</th>
+                  <th className="border border-black px-1 pt-0 pb-2">(4)</th>
+                  <th className="border border-black px-1 pt-0 pb-2">(5)</th>
                 </tr>
               </thead>
               <tbody>
